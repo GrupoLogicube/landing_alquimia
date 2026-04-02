@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alquimia — Vino Artesanal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="landing-body">
+
+    <!-- NAV -->
+    <nav id="nav-landing">
+        <img src="logo_de_marca_alquimia_blanco.png" alt="Alquimia Logo" class="nav-logo-img">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#filosofia">Nosotros</a></li>
+            <li><a href="#vinos">Vinos</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-linea izq" id="hl-izq"></div>
+        <div class="hero-linea der" id="hl-der"></div>
+        <div class="hero-content">
+            <span class="hero-eyebrow" id="h-ey">Vino Artesanal · Ecuador</span>
+            <!-- Logo recortado: solo se muestra la parte ALQUIMIA (top 55% del PNG) -->
+            <div class="hero-logo-wrap" id="h-tit">
+                <img src="logo_de_marca_alquimia_blanco.png" class="hero-logo-img" alt="ALQUIMIA - Vino Artesanal" />
+            </div>
+            <p class="hero-sub" id="h-sub">Origen &nbsp;·&nbsp; Tiempo &nbsp;·&nbsp; Sabor</p>
+            <div class="hero-divisor" id="h-div"></div>
+            <span class="hero-scroll" id="h-scroll">Descubrir</span>
+        </div>
+
+        <div class="hero-animation-scene" id="hero-scene">
+            <svg class="master-hero-svg" viewBox="600 0 850 750" overflow="visible" width="100%" height="100%">
+
+                <!-- FILTRO de fluido para el chorro -->
+                <defs>
+                    <filter id="fluid-warp" x="-80%" y="-2%" width="260%" height="104%"
+                        color-interpolation-filters="linearRGB">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.04 0.008" numOctaves="4" seed="7"
+                            result="noise" />
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R"
+                            yChannelSelector="G" />
+                    </filter>
+                    <linearGradient id="chorro-grad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#C23058" stop-opacity="0.05" />
+                        <stop offset="25%" stop-color="#D84070" stop-opacity="0.85" />
+                        <stop offset="50%" stop-color="#C23058" stop-opacity="1" />
+                        <stop offset="75%" stop-color="#D84070" stop-opacity="0.85" />
+                        <stop offset="100%" stop-color="#C23058" stop-opacity="0.05" />
+                    </linearGradient>
+                </defs>
+
+                <!-- LÍQUIDO CHORRO: inicia fuera de vista en y=800, opacity=0 -->
+                <rect id="vino-chorro" x="1020" y="800" width="12" height="0" rx="6" fill="url(#chorro-grad)"
+                    opacity="0" filter="url(#fluid-warp)" />
+
+                <!-- COPA: envuelta en grupo de inclinación (pivot en base del tallo) -->
+                <g id="group-copa-tilt" style="transform-origin: 951px 632px;">
+                    <defs>
+                        <!-- Máscara: agujero en el BORDE SUPERIOR de la copa (x=951, y=155) -->
+                        <mask id="glass-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-5000"
+                            y="-5000" width="10000" height="10000">
+                            <rect x="-5000" y="-5000" width="10000" height="10000" fill="white" />
+                            <circle id="glass-mask-hole" cx="951" cy="155" r="0" fill="black" />
+                        </mask>
+                        <clipPath id="bowl-clip-hero">
+                            <path
+                                d="m 964.21569,500.76647 c 26.592,-2.248 48.26351,-10.29004 66.94551,-24.84268 22.0282,-17.15925 38.1966,-41.88817 47.451,-72.57452 6.9812,-23.14839 10.2647,-46.75281 10.7742,-77.45158 0.6276,-37.82324 -3.9815,-70.78331 -13.6764,-97.80066 -11.399,-31.766 -31.0843,-56.84459 -56.4982,-71.97714 -20.70501,-12.32863 -46.92881,-18.29279 -74.49691,-16.943 -20.6163,1.00941 -36.8654,5.11195 -53.278,13.45155 -11.5121,5.84957 -20.7679,12.70767 -30.2706,22.42914 -25.1366,25.71523 -41.036,64.53277 -45.7271,111.64011 -1.1591,11.63913 -1.3035,15.34364 -1.3035,33.44 0,18.08026 0.142,21.73199 1.3002,33.44 3.653,36.92753 14.7997,70.26209 31.4667,94.10292 6.6573,9.5227 16.4857,20.18234 24.5131,26.58617 19.9366,15.90442 41.9793,24.39313 69.12,26.61838 3.1649,0.25949 20.2175,0.17401 23.68,-0.11869 z" />
+                        </clipPath>
+                    </defs>
+                    <!-- El grupo de la copa usa la máscara para que el borde superior se "abra" -->
+                    <g id="group-copa" mask="url(#glass-mask)">
+                        <g clip-path="url(#bowl-clip-hero)">
+                            <!-- Bloque de vino que sube por el clipPath -->
+                            <rect id="hero-wine-liquid" x="500" y="800" width="1000" height="1000" fill="#C23058" />
+                        </g>
+                        <path class="hero-copa-path" fill="none" stroke="#F5EDE8" stroke-width="2.5"
+                            d="m 884.69569,632.61769 c 0,-3.7485 0.055,-4.16002 0.56,-4.16019 2.7769,-9.1e-4 13.4395,-0.78247 17.6151,-1.29116 10.6425,-1.29655 18.5943,-3.29629 24.3211,-6.11639 10.0071,-4.92788 17.1495,-17.34894 20.0294,-34.83226 1.6495,-10.01359 2.2188,-24.14276 1.7922,-44.48 -0.1642,-7.832 -0.3029,-17.948 -0.3082,-22.48 -0.01,-7.80644 -0.043,-8.27367 -0.6496,-8.88 -0.352,-0.352 -1.036,-0.64148 -1.52,-0.64329 -2.9428,-0.011 -16.1742,-0.71775 -21.04,-1.12384 -23.7583,-1.98277 -44.9765,-6.77819 -63.04,-14.24734 -5.3508,-2.21251 -15.4397,-7.20443 -20.96,-10.37084 -19.6067,-11.24623 -35.4377,-25.16004 -48.3979,-42.5365 -12.2954,-16.4853 -21.094,-34.72852 -26.8043,-55.57706 -12.1227,-44.26006 -11.79,-90.74062 0.9664,-135.02113 9.4982,-32.97033 28.4472,-61.37293 54.3958,-81.53378 14.735,-11.44843 34.1999,-21.78252 52.2963,-27.76466 10.1496,-3.35517 20.7655,-5.8928 32.0532,-7.66202 l 5.0905,-0.79788 40.6511,-8.3e-4 40.6511,-8.3e-4 4.9489,0.8045 c 25.03291,4.06938 44.34101,10.73196 64.42721,22.23166 13.585,7.77759 23.6656,15.40978 33.9907,25.7349 18.7442,18.7442 32.1007,41.40605 39.9115,67.7172 4.7002,15.83314 7.7561,32.06403 9.3973,49.91174 0.7172,7.79935 0.8188,32.01288 0.1651,39.36 -2.5944,29.16282 -8.557,53.52836 -18.1952,74.35312 -8.0917,17.48331 -20.0774,34.48446 -33.3376,47.28796 -17.3596,16.76172 -40.2915,30.42107 -64.3701,38.34213 -16.9699,5.58251 -37.79611,9.24639 -59.84001,10.52742 -3.1851,0.1851 -4.9513,0.43073 -5.6329,0.78338 l -0.9929,0.51373 -0.2871,18.65613 c -0.5865,38.11064 -0.1562,49.04567 2.4399,62.01613 2.2015,10.99884 6.3025,19.7749 12.1735,26.05094 2.4233,2.59053 4.7538,4.15056 8.5152,5.69991 7.3529,3.02876 18.07791,4.62957 35.06431,5.23368 l 6,0.21339 v 4.12104 4.12104 h -71.04001 -71.04 z m 79.52,-131.85122 c 26.592,-2.248 48.26351,-10.29004 66.94551,-24.84268 22.0282,-17.15925 38.1966,-41.88817 47.451,-72.57452 6.9812,-23.14839 10.2647,-46.75281 10.7742,-77.45158 0.6276,-37.82324 -3.9815,-70.78331 -13.6764,-97.80066 -11.399,-31.766 -31.0843,-56.84459 -56.4982,-71.97714 -20.70501,-12.32863 -46.92881,-18.29279 -74.49691,-16.943 -20.6163,1.00941 -36.8654,5.11195 -53.278,13.45155 -11.5121,5.84957 -20.7679,12.70767 -30.2706,22.42914 -25.1366,25.71523 -41.036,64.53277 -45.7271,111.64011 -1.1591,11.63913 -1.3035,15.34364 -1.3035,33.44 0,18.08026 0.142,21.73199 1.3002,33.44 3.653,36.92753 14.7997,70.26209 31.4667,94.10292 6.6573,9.5227 16.4857,20.18234 24.5131,26.58617 19.9366,15.90442 41.9793,24.39313 69.12,26.61838 3.1649,0.25949 20.2175,0.17401 23.68,-0.11869 z" />
+                    </g>
+                </g>
+
+                <!-- BOTELLA -->
+                <g id="group-botella" style="transform-origin: 1250px 600px; opacity: 0;">
+                    <svg x="1150" y="50" width="200" height="650" viewBox="0 0 200 650">
+                        <path fill="#080305" stroke="#F5EDE8" stroke-width="2.5"
+                            d="M 80 20 L 120 20 L 120 180 C 120 250 180 300 180 380 L 180 620 C 180 635 170 645 150 645 L 50 645 C 30 645 20 635 20 620 L 20 380 C 20 300 80 250 80 180 Z" />
+                        <path fill="#F5EDE8" opacity="0.08"
+                            d="M 85 30 L 95 30 L 95 170 C 95 200 30 250 30 380 L 30 600 L 25 600 L 25 380 C 25 240 85 190 85 170 Z" />
+
+                        <!-- TAPA Y CORCHO -->
+                        <g id="botella-tapa">
+                            <path fill="#C23058" d="M 78 20 L 122 20 L 122 90 L 78 90 Z" />
+                            <rect x="75" y="80" width="50" height="3" fill="#F5EDE8" />
+                            <rect x="75" y="15" width="50" height="15" rx="5" fill="#0A0406" stroke="#F5EDE8"
+                                stroke-width="2" />
+                        </g>
+
+                        <rect x="23" y="420" width="154" height="150" fill="#F5EDE8" />
+                        <text x="100" y="505" font-family="'Cormorant Garamond', serif" font-weight="600" font-size="28"
+                            fill="#080305" text-anchor="middle" letter-spacing="4">ALQUIMIA</text>
+                    </svg>
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- SEPARADOR -->
+    <div class="sep">
+        <div class="sep-linea"></div>
+        <!-- SVG Inline simple de copa decorativa -->
+        <svg class="sep-copa" viewBox="757.44 133.09 388.23 503.68" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd"
+                d="m 884.69569,632.61769 c 0,-3.7485 0.055,-4.16002 0.56,-4.16019 2.7769,-9.1e-4 13.4395,-0.78247 17.6151,-1.29116 10.6425,-1.29655 18.5943,-3.29629 24.3211,-6.11639 10.0071,-4.92788 17.1495,-17.34894 20.0294,-34.83226 1.6495,-10.01359 2.2188,-24.14276 1.7922,-44.48 -0.1642,-7.832 -0.3029,-17.948 -0.3082,-22.48 -0.01,-7.80644 -0.043,-8.27367 -0.6496,-8.88 -0.352,-0.352 -1.036,-0.64148 -1.52,-0.64329 -2.9428,-0.011 -16.1742,-0.71775 -21.04,-1.12384 -23.7583,-1.98277 -44.9765,-6.77819 -63.04,-14.24734 -5.3508,-2.21251 -15.4397,-7.20443 -20.96,-10.37084 -19.6067,-11.24623 -35.4377,-25.16004 -48.3979,-42.5365 -12.2954,-16.4853 -21.094,-34.72852 -26.8043,-55.57706 -12.1227,-44.26006 -11.79,-90.74062 0.9664,-135.02113 9.4982,-32.97033 28.4472,-61.37293 54.3958,-81.53378 14.735,-11.44843 34.1999,-21.78252 52.2963,-27.76466 10.1496,-3.35517 20.7655,-5.8928 32.0532,-7.66202 l 5.0905,-0.79788 40.6511,-8.3e-4 40.6511,-8.3e-4 4.9489,0.8045 c 25.03291,4.06938 44.34101,10.73196 64.42721,22.23166 13.585,7.77759 23.6656,15.40978 33.9907,25.7349 18.7442,18.7442 32.1007,41.40605 39.9115,67.7172 4.7002,15.83314 7.7561,32.06403 9.3973,49.91174 0.7172,7.79935 0.8188,32.01288 0.1651,39.36 -2.5944,29.16282 -8.557,53.52836 -18.1952,74.35312 -8.0917,17.48331 -20.0774,34.48446 -33.3376,47.28796 -17.3596,16.76172 -40.2915,30.42107 -64.3701,38.34213 -16.9699,5.58251 -37.79611,9.24639 -59.84001,10.52742 -3.1851,0.1851 -4.9513,0.43073 -5.6329,0.78338 l -0.9929,0.51373 -0.2871,18.65613 c -0.5865,38.11064 -0.1562,49.04567 2.4399,62.01613 2.2015,10.99884 6.3025,19.7749 12.1735,26.05094 2.4233,2.59053 4.7538,4.15056 8.5152,5.69991 7.3529,3.02876 18.07791,4.62957 35.06431,5.23368 l 6,0.21339 v 4.12104 4.12104 h -71.04001 -71.04 z m 79.52,-131.85122 c 26.592,-2.248 48.26351,-10.29004 66.94551,-24.84268 22.0282,-17.15925 38.1966,-41.88817 47.451,-72.57452 6.9812,-23.14839 10.2647,-46.75281 10.7742,-77.45158 0.6276,-37.82324 -3.9815,-70.78331 -13.6764,-97.80066 -11.399,-31.766 -31.0843,-56.84459 -56.4982,-71.97714 -20.70501,-12.32863 -46.92881,-18.29279 -74.49691,-16.943 -20.6163,1.00941 -36.8654,5.11195 -53.278,13.45155 -11.5121,5.84957 -20.7679,12.70767 -30.2706,22.42914 -25.1366,25.71523 -41.036,64.53277 -45.7271,111.64011 -1.1591,11.63913 -1.3035,15.34364 -1.3035,33.44 0,18.08026 0.142,21.73199 1.3002,33.44 3.653,36.92753 14.7997,70.26209 31.4667,94.10292 6.6573,9.5227 16.4857,20.18234 24.5131,26.58617 19.9366,15.90442 41.9793,24.39313 69.12,26.61838 3.1649,0.25949 20.2175,0.17401 23.68,-0.11869 z" />
+        </svg>
+        <div class="sep-linea"></div>
+    </div>
+
+    <!-- FILOSOFÍA -->
+    <section id="filosofia">
+        <div class="fil-texto">
+            <span class="fil-num">01</span>
+            <span class="seccion-label" id="fil-label">Nuestra Filosofía</span>
+            <h2 class="seccion-titulo" id="fil-tit">El tiempo como<br />ingrediente</h2>
+            <p class="seccion-parrafo" id="fil-par">En Alquimia creemos que el vino es una transformación viva. Cada
+                botella es el resultado de años de paciencia, tierra volcánica y manos que respetan el ritmo natural de
+                la uva. No aceleramos lo que la naturaleza tarda en perfeccionar.</p>
+        </div>
+        <div class="fil-visual" id="fil-copa">
+            <div class="fil-copa-wrap">
+                <div class="anillo anillo-2"></div>
+                <div class="anillo anillo-1"></div>
+                <svg viewBox="757.44 133.09 388.23 503.68" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="vino-fil" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#C23058" stop-opacity="0.6" />
+                            <stop offset="100%" stop-color="#4A0F1C" stop-opacity="0.2" />
+                        </linearGradient>
+                        <clipPath id="bowl-fil">
+                            <path
+                                d="m 964.21569,500.76647 c 26.592,-2.248 48.26351,-10.29004 66.94551,-24.84268 22.0282,-17.15925 38.1966,-41.88817 47.451,-72.57452 6.9812,-23.14839 10.2647,-46.75281 10.7742,-77.45158 0.6276,-37.82324 -3.9815,-70.78331 -13.6764,-97.80066 -11.399,-31.766 -31.0843,-56.84459 -56.4982,-71.97714 -20.70501,-12.32863 -46.92881,-18.29279 -74.49691,-16.943 -20.6163,1.00941 -36.8654,5.11195 -53.278,13.45155 -11.5121,5.84957 -20.7679,12.70767 -30.2706,22.42914 -25.1366,25.71523 -41.036,64.53277 -45.7271,111.64011 -1.1591,11.63913 -1.3035,15.34364 -1.3035,33.44 0,18.08026 0.142,21.73199 1.3002,33.44 3.653,36.92753 14.7997,70.26209 31.4667,94.10292 6.6573,9.5227 16.4857,20.18234 24.5131,26.58617 19.9366,15.90442 41.9793,24.39313 69.12,26.61838 3.1649,0.25949 20.2175,0.17401 23.68,-0.11869 z" />
+                        </clipPath>
+                    </defs>
+                    <g clip-path="url(#bowl-fil)">
+                        <!-- Vino principal: animado por JS al entrar en vista -->
+                        <rect id="fil-wine-rect" x="757" y="636" width="390" height="266" fill="url(#vino-fil)" />
+                        <!-- Shimmer en la superficie del vino -->
+                        <ellipse id="fil-wine-surface" cx="951" cy="370" rx="110" ry="12" fill="rgba(255,255,255,0.08)"
+                            style="transform-origin: 951px 370px;" />
+                    </g>
+                    <path fill-rule="evenodd" fill="#F5EDE8" opacity="0.8"
+                        d="m 884.69569,632.61769 c 0,-3.7485 0.055,-4.16002 0.56,-4.16019 2.7769,-9.1e-4 13.4395,-0.78247 17.6151,-1.29116 10.6425,-1.29655 18.5943,-3.29629 24.3211,-6.11639 10.0071,-4.92788 17.1495,-17.34894 20.0294,-34.83226 1.6495,-10.01359 2.2188,-24.14276 1.7922,-44.48 -0.1642,-7.832 -0.3029,-17.948 -0.3082,-22.48 -0.01,-7.80644 -0.043,-8.27367 -0.6496,-8.88 -0.352,-0.352 -1.036,-0.64148 -1.52,-0.64329 -2.9428,-0.011 -16.1742,-0.71775 -21.04,-1.12384 -23.7583,-1.98277 -44.9765,-6.77819 -63.04,-14.24734 -5.3508,-2.21251 -15.4397,-7.20443 -20.96,-10.37084 -19.6067,-11.24623 -35.4377,-25.16004 -48.3979,-42.5365 -12.2954,-16.4853 -21.094,-34.72852 -26.8043,-55.57706 -12.1227,-44.26006 -11.79,-90.74062 0.9664,-135.02113 9.4982,-32.97033 28.4472,-61.37293 54.3958,-81.53378 14.735,-11.44843 34.1999,-21.78252 52.2963,-27.76466 10.1496,-3.35517 20.7655,-5.8928 32.0532,-7.66202 l 5.0905,-0.79788 40.6511,-8.3e-4 40.6511,-8.3e-4 4.9489,0.8045 c 25.03291,4.06938 44.34101,10.73196 64.42721,22.23166 13.585,7.77759 23.6656,15.40978 33.9907,25.7349 18.7442,18.7442 32.1007,41.40605 39.9115,67.7172 4.7002,15.83314 7.7561,32.06403 9.3973,49.91174 0.7172,7.79935 0.8188,32.01288 0.1651,39.36 -2.5944,29.16282 -8.557,53.52836 -18.1952,74.35312 -8.0917,17.48331 -20.0774,34.48446 -33.3376,47.28796 -17.3596,16.76172 -40.2915,30.42107 -64.3701,38.34213 -16.9699,5.58251 -37.79611,9.24639 -59.84001,10.52742 -3.1851,0.1851 -4.9513,0.43073 -5.6329,0.78338 l -0.9929,0.51373 -0.2871,18.65613 c -0.5865,38.11064 -0.1562,49.04567 2.4399,62.01613 2.2015,10.99884 6.3025,19.7749 12.1735,26.05094 2.4233,2.59053 4.7538,4.15056 8.5152,5.69991 7.3529,3.02876 18.07791,4.62957 35.06431,5.23368 l 6,0.21339 v 4.12104 4.12104 h -71.04001 -71.04 z m 79.52,-131.85122 c 26.592,-2.248 48.26351,-10.29004 66.94551,-24.84268 22.0282,-17.15925 38.1966,-41.88817 47.451,-72.57452 6.9812,-23.14839 10.2647,-46.75281 10.7742,-77.45158 0.6276,-37.82324 -3.9815,-70.78331 -13.6764,-97.80066 -11.399,-31.766 -31.0843,-56.84459 -56.4982,-71.97714 -20.70501,-12.32863 -46.92881,-18.29279 -74.49691,-16.943 -20.6163,1.00941 -36.8654,5.11195 -53.278,13.45155 -11.5121,5.84957 -20.7679,12.70767 -30.2706,22.42914 -25.1366,25.71523 -41.036,64.53277 -45.7271,111.64011 -1.1591,11.63913 -1.3035,15.34364 -1.3035,33.44 0,18.08026 0.142,21.73199 1.3002,33.44 3.653,36.92753 14.7997,70.26209 31.4667,94.10292 6.6573,9.5227 16.4857,20.18234 24.5131,26.58617 19.9366,15.90442 41.9793,24.39313 69.12,26.61838 3.1649,0.25949 20.2175,0.17401 23.68,-0.11869 z" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- VINOS -->
+    <section id="vinos">
+        <!-- Decoración de fondo: gran círculo luminoso centrado -->
+        <div class="vinos-bg-deco" aria-hidden="true">
+            <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" opacity="0.06" width="420">
+                <path fill="#C23058"
+                    d="M200 40 C100 40 40 140 40 240 C40 350 110 440 200 460 C290 440 360 350 360 240 C360 140 300 40 200 40Z" />
+                <line x1="200" y1="460" x2="200" y2="490" stroke="#C23058" stroke-width="30" />
+                <ellipse cx="200" cy="495" rx="50" ry="8" fill="#C23058" />
+                <circle cx="200" cy="240" r="90" fill="none" stroke="#C23058" stroke-width="1.5" stroke-dasharray="4 6"
+                    opacity="0.5" />
+            </svg>
+        </div>
+
+        <div class="vinos-header">
+            <span class="seccion-label" id="vinos-label">Nuestra Selección</span>
+            <h2 class="seccion-titulo" id="vinos-tit">Los Vinos</h2>
+            <div class="vinos-header-line"><span></span><svg viewBox="0 0 20 20" width="16">
+                    <circle cx="10" cy="10" r="4" fill="#C23058" />
+                </svg><span></span></div>
+        </div>
+        <div class="vinos-grid">
+            <div class="vino-card" id="vc0" data-accent="#7E1D31"
+                style="--acento:#7E1D31; --acento-glow:rgba(126,29,49,0.4);">
+                <div class="vino-bg-num">01</div>
+                <div class="vino-corner-top"></div>
+                <div class="vino-num">01</div>
+                <h3 class="vino-nombre">Gran Reserva<br />Malbec</h3>
+                <p class="vino-varietal">Malbec · 2021 · 14.5% alc</p>
+                <p class="vino-desc">Notas profundas de ciruela negra, cuero y especias. Crianza de 18 meses en roble
+                    francés. Largo y persistente en boca.</p>
+                <div class="vino-bottom-accent"></div>
+            </div>
+            <div class="vino-card" id="vc1" data-accent="#A8284A"
+                style="--acento:#A8284A; --acento-glow:rgba(168,40,74,0.4);">
+                <div class="vino-bg-num">02</div>
+                <div class="vino-corner-top"></div>
+                <div class="vino-num">02</div>
+                <h3 class="vino-nombre">Origen<br />Cabernet</h3>
+                <p class="vino-varietal">Cabernet Sauvignon · 2022 · 13.8% alc</p>
+                <p class="vino-desc">Estructura firme con taninos elegantes. Aromas de grosella, tabaco y cedro.
+                    Expresión pura del terroir andino.</p>
+                <div class="vino-bottom-accent"></div>
+            </div>
+            <div class="vino-card" id="vc2" data-accent="#C23058"
+                style="--acento:#C23058; --acento-glow:rgba(194,48,88,0.4);">
+                <div class="vino-bg-num">03</div>
+                <div class="vino-corner-top"></div>
+                <div class="vino-num">03</div>
+                <h3 class="vino-nombre">Tiempo<br />Rosado</h3>
+                <p class="vino-varietal">Syrah Rosé · 2023 · 12.5% alc</p>
+                <p class="vino-desc">Frescura y delicadeza. Flores blancas, fresa y un toque mineral. El vino de la
+                    transición entre estaciones.</p>
+                <div class="vino-bottom-accent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section id="proceso">
+        <span class="seccion-label" id="proc-label">Artesanía</span>
+        <h2 class="seccion-titulo" id="proc-tit" style="max-width:12ch">De la vid<br />a la copa</h2>
+        <div class="proceso-steps">
+            <!-- Línea de progreso animada -->
+            <div id="proc-line-fill"></div>
+
+            <div class="paso" id="p0" data-num="01">
+                <div class="paso-dot"></div>
+                <div class="paso-num">01</div>
+                <h3 class="paso-titulo">Selección</h3>
+                <p class="paso-desc">Cada uva elegida a mano en el momento exacto de madurez. Sin máquinas que decidan
+                    por nosotros.</p>
+            </div>
+            <div class="paso" id="p1" data-num="02">
+                <div class="paso-dot"></div>
+                <div class="paso-num">02</div>
+                <h3 class="paso-titulo">Fermentación</h3>
+                <p class="paso-desc">Levaduras naturales del viñedo. Sin aditivos. Solo la uva y su potencial.</p>
+            </div>
+            <div class="paso" id="p2" data-num="03">
+                <div class="paso-dot"></div>
+                <div class="paso-num">03</div>
+                <h3 class="paso-titulo">Crianza</h3>
+                <p class="paso-desc">Barricas de roble francés por 12 a 24 meses. El tiempo construye lo que ningún
+                    atajo puede replicar.</p>
+            </div>
+            <div class="paso" id="p3" data-num="04">
+                <div class="paso-dot"></div>
+                <div class="paso-num">04</div>
+                <h3 class="paso-titulo">Embotellado</h3>
+                <p class="paso-desc">Sin filtración excesiva. El vino llega con toda su personalidad intacta.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CITA -->
+    <section id="cita">
+        <span class="cita-comillas" id="cit-q">"</span>
+        <p class="cita-texto" id="cit-txt">El vino es la poesía de la tierra</p>
+        <span class="cita-autor" id="cit-aut">Mario Soldati · Escritor</span>
+    </section>
+
+    <!-- CONTACTO -->
+    <div class="contacto-bg">
+        <section id="contacto">
+            <div>
+                <span class="cta-label" id="cta-lab">Contacto</span>
+                <h2 class="cta-titulo" id="cta-tit">¿Quieres conocer<br />nuestros vinos?</h2>
+                <p class="cta-sub" id="cta-sub">Visítanos en nuestra bodega o escríbenos. Cada conversación sobre vino
+                    vale la pena tener.</p>
+                <div class="btns" id="cta-btns">
+                    <a href="#" class="btn-ghost">Visitar Bodega</a>
+                    <a href="#" class="btn-solid">Ver Catálogo</a>
+                </div>
+            </div>
+            <div class="form-wrap" id="form-wrap">
+                <div class="form-field"><label>Nombre</label><input type="text" placeholder="Tu nombre" /></div>
+                <div class="form-field"><label>Correo</label><input type="email" placeholder="tu@correo.com" /></div>
+                <div class="form-field"><label>Mensaje</label><textarea rows="4"
+                        placeholder="¿En qué podemos ayudarte?"></textarea></div>
+                <button class="btn-solid" style="margin-top:0.5rem">Enviar</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="landing-footer">
+        <div class="footer-brand">
+            <img src="logo_de_marca_alquimia_blanco.png" alt="Alquimia Logo" height="30" style="opacity: 0.5;">
+            <span class="footer-logo">Alquimia</span>
+        </div>
+        <span class="footer-copy">© 2026 Alquimia · Vino Artesanal</span>
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/alquimiavino" target="_blank" rel="noopener" aria-label="Instagram"
+                class="footer-social-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <circle cx="12" cy="12" r="4.5" />
+                    <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+                <span>Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/alquimiavino" target="_blank" rel="noopener" aria-label="Facebook"
+                class="footer-social-icon" id="social-fb">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+                <span>Facebook</span>
+            </a>
+            <a href="https://wa.me/593999999999" target="_blank" rel="noopener" aria-label="WhatsApp" class="footer-social-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <span>WhatsApp</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        /* ══ HERO ANIMATIONS ══ */
+        const tl = anime.timeline({ easing: 'easeOutExpo' });
+
+        tl
+            /* UI entry */
+            .add({ targets: '#nav-landing', opacity: [0, 1], translateY: [-20, 0], duration: 800 })
+            .add({ targets: '#hl-izq,#hl-der', opacity: [0, 1], duration: 1000, delay: anime.stagger(150) }, '-=600')
+
+            /* Text intro */
+            .add({ targets: '#h-ey', opacity: [0, 1], translateY: [12, 0], duration: 800 }, '-=500')
+            .add({ targets: '#h-tit', opacity: [0, 1], translateY: [50, 0], duration: 1100 }, '-=700')
+            .add({ targets: '#h-sub', opacity: [0, 1], translateY: [12, 0], duration: 700 }, '-=900')
+
+            /* 1. Copa aparece y se dibuja */
+            .add({ targets: '#group-copa-tilt', opacity: [0, 1], translateY: [40, 0], duration: 800 }, '-=800')
+            .add({ targets: '.hero-copa-path', strokeDashoffset: [anime.setDashoffset, 0], duration: 1500, easing: 'easeInOutSine' }, '-=600')
+
+            /* 2. Borde superior de la copa se ABRE (máscara en el rim, cx=951 cy=155) */
+            .add({
+                targets: '#glass-mask-hole',
+                r: [0, 70],
+                duration: 700,
+                easing: 'easeOutSine'
+            }, '-=500')
+
+            /* 3. Copa se inclina 8° para recibir el vino */
+            .add({
+                targets: '#group-copa-tilt',
+                rotate: [0, 8],
+                duration: 900,
+                easing: 'easeInOutSine'
+            }, '-=400')
+
+            /* 4. Botella entra, la boquilla apunta directo al centro de la copa.
+                  Ecuación inversa: con rotate=-42° y origin(1250,600),
+                  la boquilla rotada cae en (895, 206). Para llevarla a (951, 80)
+                  necesitamos translateX≥56, translateY≈-126. */
+            .add({
+                targets: '#group-botella',
+                translateX: [370, 126],
+                translateY: [-250, -126],
+                rotate: [0, -42],
+                opacity: [0, 1],
+                duration: 1400,
+                easing: 'easeOutBack'
+            }, '-=700')
+
+            /* 5. UNCORKING */
+            .add({
+                targets: '#botella-tapa',
+                translateY: -28,
+                opacity: 0,
+                duration: 500,
+                easing: 'easeOutExpo'
+            })
+
+            /* 6. Chorro fluido nace desde la boquilla: se materializa en (1020, 170)
+                  coincidiendo con la posición visual del cap cuando la botella está inclinada.
+                  Cae hasta la base del cuenco (490). */
+            .add({
+                targets: '#vino-chorro',
+                x: 1000,
+                y: [170, 170],
+                height: [0, 320],
+                opacity: [0, 1],
+                duration: 600,
+                easing: 'easeInCubic'
+            })
+
+            /* 7. Vino sube desde el fondo del cuenco */
+            .add({
+                targets: '#hero-wine-liquid',
+                y: [800, 470],
+                duration: 1500,
+                easing: 'easeOutSine'
+            }, '-=200')
+
+            /* 8. El chorro se retrae y desvanece */
+            .add({
+                targets: '#vino-chorro',
+                y: [170, 490],
+                height: [320, 0],
+                opacity: [1, 0],
+                duration: 350,
+                easing: 'easeInCubic'
+            }, '-=350')
+
+            /* 9. CORCHAR de nuevo */
+            .add({
+                targets: '#botella-tapa',
+                translateY: 0,
+                opacity: 1,
+                duration: 500,
+                easing: 'easeOutBack'
+            })
+
+            /* 10. Borde superior de la copa se CIERRA */
+            .add({
+                targets: '#glass-mask-hole',
+                r: [70, 0],
+                duration: 700,
+                easing: 'easeInOutSine'
+            }, '-=400')
+
+            /* 11. Copa vuelve a posición vertical */
+            .add({
+                targets: '#group-copa-tilt',
+                rotate: [8, 0],
+                duration: 900,
+                easing: 'easeInOutSine'
+            }, '-=500')
+
+            /* 12. Botella se para erguida junto a la copa */
+            .add({
+                targets: '#group-botella',
+                translateX: 60,
+                translateY: 0,
+                rotate: 0,
+                duration: 1400,
+                easing: 'easeOutExpo'
+            }, '-=700')
+
+            /* Scroll indicator finishes */
+            .add({ targets: '#h-div', height: [0, 55], opacity: [0, 0.3], duration: 900 }, '-=400')
+            .add({ targets: '#h-scroll', opacity: [0, 1], duration: 600 }, '-=700');
+
+        /* Escena levitando lentamente (hero offset parallax) - levita todo el container ahora */
+        anime({
+            targets: '.hero-animation-scene',
+            translateY: [0, -18],
+            direction: 'alternate',
+            loop: true,
+            duration: 3800,
+            easing: 'easeInOutSine',
+            delay: 2000
+        });
+
+        /* ══ SECTION ENTRANCE OBSERVATIONS ══ */
+        function slideUpFade(el, delay = 0) {
+            anime({ targets: el, opacity: [0, 1], translateY: [40, 0], duration: 950, delay, easing: 'easeOutExpo' });
+        }
+        function pureFade(el, delay = 0) {
+            anime({ targets: el, opacity: [0, 1], duration: 800, delay, easing: 'easeOutQuart' });
+        }
+
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                const el = e.target;
+                const id = el.id;
+
+                if (id === 'fil-label') pureFade(el);
+                else if (id === 'fil-tit') slideUpFade(el, 100);
+                else if (id === 'fil-par') slideUpFade(el, 200);
+                else if (id === 'fil-copa') {
+                    slideUpFade(el, 300);
+                    /* Vino sube desde la base de la copa */
+                    setTimeout(() => {
+                        anime({
+                            targets: '#fil-wine-rect',
+                            y: [636, 370],
+                            duration: 2200,
+                            delay: 400,
+                            easing: 'easeOutCubic'
+                        });
+                        /* Shimmer ondulante en la superficie del vino — se actualiza junto con y */
+                        anime({
+                            targets: '#fil-wine-surface',
+                            cy: 370,
+                            duration: 2200,
+                            delay: 400,
+                            easing: 'easeOutCubic',
+                            complete: () => {
+                                /* Onda perpetua una vez que el vino llegó */
+                                anime({
+                                    targets: '#fil-wine-surface',
+                                    scaleX: [1, 1.12, 0.92, 1.06, 1],
+                                    opacity: [0.08, 0.18, 0.06, 0.15, 0.08],
+                                    duration: 4000,
+                                    loop: true,
+                                    easing: 'easeInOutSine',
+                                    direction: 'alternate'
+                                });
+                            }
+                        });
+                    }, 300);
+                }
+                else if (id === 'vinos-label') pureFade(el);
+                else if (id === 'vinos-tit') slideUpFade(el, 100);
+                else if (id === 'vc0') slideUpFade(el, 0);
+                else if (id === 'vc1') slideUpFade(el, 150);
+                else if (id === 'vc2') slideUpFade(el, 300);
+                else if (id === 'proc-label') pureFade(el);
+                else if (id === 'proc-tit') slideUpFade(el, 100);
+                else if (id === 'p0') {
+                    /* Secuencia orquestada: línea → dots → contenido */
+                    const steps = [
+                        document.getElementById('p0'),
+                        document.getElementById('p1'),
+                        document.getElementById('p2'),
+                        document.getElementById('p3'),
+                    ];
+                    const lineFill = document.getElementById('proc-line-fill');
+
+                    /* 1. Activa la línea progresiva usando una clase para que CSS maneje si crece a lo ancho o alto */
+                    setTimeout(() => { 
+                        lineFill.classList.add('filled');
+                    }, 200);
+
+                    /* 2. Aparecen y activan los dots secuencialmente */
+                    steps.forEach((paso, i) => {
+                        const delay = 400 + i * 500;
+                        setTimeout(() => {
+                            /* Fade-up del contenido del paso */
+                            anime({
+                                targets: paso,
+                                opacity: [0, 1],
+                                translateY: [30, 0],
+                                duration: 700,
+                                easing: 'easeOutCubic'
+                            });
+                            /* Activa y pulsa el dot */
+                            const dot = paso.querySelector('.paso-dot');
+                            dot.classList.add('active');
+                            setTimeout(() => dot.classList.add('pulsing'), 200);
+                        }, delay);
+                    });
+                }
+                else if (id === 'p1' || id === 'p2' || id === 'p3') { /* handled by p0 */ }
+                else if (id === 'cit-q') pureFade(el);
+                else if (id === 'cit-txt') slideUpFade(el, 150);
+                else if (id === 'cit-aut') pureFade(el, 350);
+                else if (id === 'cta-lab') pureFade(el);
+                else if (id === 'cta-tit') slideUpFade(el, 100);
+                else if (id === 'cta-sub') slideUpFade(el, 200);
+                else if (id === 'cta-btns') slideUpFade(el, 300);
+                else if (id === 'form-wrap') slideUpFade(el, 250);
+
+                io.unobserve(el);
+            });
+        }, { threshold: 0.15 });
+
+        [
+            'fil-label', 'fil-tit', 'fil-par', 'fil-copa',
+            'vinos-label', 'vinos-tit', 'vc0', 'vc1', 'vc2',
+            'proc-label', 'proc-tit', 'p0', 'p1', 'p2', 'p3',
+            'cit-q', 'cit-txt', 'cit-aut',
+            'cta-lab', 'cta-tit', 'cta-sub', 'cta-btns', 'form-wrap'
+        ].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+
+        /* Parallax scroll sutil en filosofica */
+        window.addEventListener('scroll', () => {
+            const copa = document.getElementById('fil-copa');
+            if (!copa) return;
+            const rect = copa.getBoundingClientRect();
+            const offset = (window.innerHeight / 2 - (rect.top + rect.height / 2)) / window.innerHeight;
+            const svg = copa.querySelector('svg');
+            if (svg) svg.style.transform = `rotate(${offset * 10}deg) translateY(${offset * -30}px)`;
+        }, { passive: true });
+
+        /* 3D Tilt + shimmer en hover de tarjetas de vino */
+        document.querySelectorAll('.vino-card').forEach(card => {
+            const num = card.querySelector('.vino-num');
+
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;  // -0.5 a 0.5
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                card.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 7}deg) translateZ(6px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                anime({ targets: num, color: '#4A0F1C', letterSpacing: '0.2em', duration: 400, easing: 'easeOutQuad' });
+            });
+
+            card.addEventListener('mouseenter', () => {
+                anime({ targets: num, color: '#F5EDE8', letterSpacing: '0.35em', duration: 300, easing: 'easeOutQuad' });
+            });
+        });
+
+        /* ══ MOBILE MENU TOGGLE ══ */
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        if (navToggle && navLinks) {
+            navToggle.addEventListener('click', () => {
+                navToggle.classList.toggle('open');
+                navLinks.classList.toggle('active');
+            });
+            
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navToggle.classList.remove('open');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+
+        /* ══ INACTIVITY REDIRECT ══ */
+        let idleTime = 0;
+        const idleTimeout = 60000; // 60 segundos de inactividad antes de regresar al index
+        let idleInterval;
+
+        function resetIdleTimer() {
+            idleTime = 0;
+            clearInterval(idleInterval);
+            idleInterval = setInterval(() => {
+                idleTime += 1000;
+                if (idleTime >= idleTimeout) {
+                    window.location.href = 'index.html';
+                }
+            }, 1000);
+        }
+
+        ['mousemove', 'mousedown', 'keypress', 'DOMMouseScroll', 'mousewheel', 'touchmove', 'MSPointerMove', 'scroll'].forEach(evt => {
+            document.addEventListener(evt, resetIdleTimer, true);
+        });
+
+        // Iniciar el contador
+        resetIdleTimer();
+
+    </script>
+</body>
+
+</html>

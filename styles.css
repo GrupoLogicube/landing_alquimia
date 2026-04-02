@@ -1,0 +1,1091 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+--rojo:        #7E1D31;
+--rojo-oscuro: #4A0F1C;
+--rojo-claro:  #A8284A;
+--rojo-vivo:   #C23058;
+--blanco:      #F5EDE8;
+--gris-dark:   #1A0A0E;
+    }
+
+    html, body {
+      font-size: 19px;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--gris-dark);
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ── LOADER CONTAINER ── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--gris-dark);
+      overflow: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 3rem;
+      color: var(--blanco);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 1rem;
+      opacity: 0;
+    }
+
+    nav .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 0 20px rgba(245,237,232,0.3);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.4rem;
+    }
+
+    nav ul li a {
+      color: #FFFFFF;
+      text-decoration: none;
+      opacity: 0.92;
+      transition: opacity 0.25s, letter-spacing 0.3s;
+    }
+    nav ul li a:hover {
+      opacity: 1;
+      letter-spacing: 0.18em;
+    }
+
+    /* ── CENTRO (progress) ── */
+    #center {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      opacity: 0;
+    }
+
+    #wine-icon {
+      width: clamp(100px, 22vw, 220px);
+      height: clamp(140px, 30vw, 300px);
+      position: relative;
+      user-select: none;
+    }
+    #wine-icon svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 30px rgba(192,19,12,0.35));
+    }
+
+    #label {
+      font-size: 0.95rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.4);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 1.4rem 3rem;
+      color: rgba(245,240,235,0.35);
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+    /* ── SVG OLAS ── */
+    #wave-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    #wave-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      /* Alto inicial: 0, se expande via JS */
+      height: 0;
+    }
+
+    /* paths dentro del svg */
+    #wave-svg .fill-solid {
+      fill: var(--rojo-oscuro);
+    }
+    #wave-svg .fill-mid {
+      fill: var(--rojo);
+      opacity: 0.85;
+    }
+    #wave-svg .fill-top {
+      fill: var(--rojo-claro);
+      opacity: 0.6;
+    }
+
+    /* ── OVERLAY FINAL (fade out completo) ── */
+   #final-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--rojo);
+    z-index: 99999;
+    opacity: 0;
+    pointer-events: none;
+    display: flex;              /* ← falta esto */
+    align-items: center;
+    justify-content: center; 
+    pointer-events: none;
+    }
+    
+
+    #final-overlay {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #final-overlay h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 8rem);
+      color: var(--blanco);
+      letter-spacing: 0.15em;
+      opacity: 0;
+      position: relative;
+    }
+
+        #contenedor_marca_btn{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;  /* imagen arriba, botón abajo */
+  align-items: center;
+  gap: 2rem;
+  opacity: 0; /* inicia invisible, se mostrará con JS */
+  pointer-events: all; 
+    }
+
+
+    #marca{
+        height: auto;
+        width: 30%;
+        
+    }
+
+#btn_empezar{
+      pointer-events: all; /* reactiva eventos en el botón */
+  cursor: pointer;
+  /* Sin relleno, solo borde fino dorado */
+  background: transparent;
+  border: 1.5px solid #B09A70;
+  color: #B09A70;
+
+  /* Tipografía refinada con espaciado amplio */
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+
+  /* Tamaño y forma */
+  padding: 1rem 3rem;
+  border-radius: 0; /* Sin redondeo — más sobrio y artesanal */
+  cursor: pointer;
+
+  /* Transición suave al hacer hover */
+  transition: background 0.4s ease, color 0.4s ease;
+
+}
+
+#btn_empezar:hover {
+  background: #B09A70;
+  color: #4A0F1C;
+}
+
+/* ─────────────────────────────────────────────
+   LANDING PAGE STYLES
+───────────────────────────────────────────── */
+
+body.landing-body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--gris-dark);
+}
+
+/* ─── NAV LANDING ─── */
+#nav-landing {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem 4rem;
+  opacity: 0;
+  background: linear-gradient(to bottom, rgba(26,10,14,0.98) 0%, rgba(26,10,14,0.6) 70%, transparent 100%);
+}
+.nav-logo-img {
+  height: clamp(30px, 4vw, 50px);
+  opacity: 1;
+  filter: brightness(1.1);
+}
+#nav-landing ul {
+  list-style: none;
+  display: flex;
+  gap: 3rem;
+}
+#nav-landing ul li a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  opacity: 0.95;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.8);
+  transition: opacity 0.3s, color 0.3s, letter-spacing 0.3s;
+}
+#nav-landing ul li a:hover {
+  opacity: 1;
+  color: var(--rojo-vivo);
+}
+
+/* ─── HERO ─── */
+#hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10%;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 50% 55%, rgba(126,29,49,0.15) 0%, transparent 70%), var(--gris-dark);
+}
+.hero-linea {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(245,237,232,0.1) 25%, rgba(245,237,232,0.1) 75%, transparent);
+  opacity: 0;
+}
+.hero-linea.izq { left: 4rem; }
+.hero-linea.der { right: 4rem; }
+
+.hero-content {
+  position: relative;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+  z-index: 10;
+  max-width: 50%;
+}
+.hero-eyebrow {
+  font-size: 0.9rem;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--rojo-vivo);
+  opacity: 0;
+  text-shadow: 0 0 12px rgba(194,48,88,0.4);
+}
+/* Wrapper que recorta el PNG del logo — muestra solo "ALQUIMIA" (top 55%) */
+.hero-logo-wrap {
+  overflow: hidden;
+  opacity: 0;
+  /* height = width / aspect_ratio(2.146) * 0.55  → muestra el 55% superior */
+  width: clamp(260px, 40vw, 500px);
+  height: clamp(67px, 10.25vw, 128px);
+}
+.hero-logo-img {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 4px 24px rgba(126,29,49,0.4));
+}
+.hero-sub {
+  font-size: 0.95rem;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  opacity: 0;
+}
+.hero-divisor { width: 1px; height: 0; background: var(--blanco); opacity: 0.3; }
+.hero-scroll {
+  font-size: 0.85rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  opacity: 0;
+}
+.hero-animation-scene {
+  position: relative;
+  width: clamp(300px, 40vw, 550px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  z-index: 5;
+  filter: drop-shadow(0 20px 40px rgba(74,15,28,0.6));
+}
+.master-hero-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ─── SEPARADOR ─── */
+.sep {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.sep-linea { flex: 1; height: 1px; background: rgba(245,237,232,0.1); }
+.sep-copa { width: 22px; opacity: 0.25; flex-shrink: 0; fill: var(--rojo-vivo); }
+
+/* ─── FILOSOFÍA ─── */
+#filosofia {
+  padding: 8rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: center;
+}
+.fil-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(8rem, 18vw, 16rem);
+  color: var(--rojo-oscuro);
+  opacity: 0.3;
+  line-height: 1;
+  position: absolute;
+  left: -2rem; top: -3rem;
+  user-select: none;
+  z-index: -1;
+}
+.fil-texto { position: relative; z-index: 2; }
+.seccion-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.58em;
+  text-transform: uppercase;
+  color: var(--rojo-vivo);
+  display: block;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  text-shadow: 0 0 10px rgba(194,48,88,0.3);
+}
+.seccion-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  color: var(--blanco);
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  letter-spacing: 0.05em;
+  opacity: 0;
+}
+.seccion-parrafo {
+  font-size: 1.12rem;
+  line-height: 1.95;
+  color: rgba(255,255,255,0.82);
+  opacity: 0;
+  max-width: 44ch;
+}
+.fil-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  opacity: 0;
+}
+.fil-copa-wrap { position: relative; }
+.fil-copa-wrap svg { width: clamp(160px, 25vw, 320px); filter: drop-shadow(0 30px 60px rgba(126,29,49,0.5)); }
+.anillo {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(194,48,88,0.2);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.anillo-1 {
+  inset: -20%;
+  animation: spin-cw 18s linear infinite;
+  border-color: rgba(194,48,88,0.25);
+  border-style: dashed;
+}
+.anillo-2 {
+  inset: -45%;
+  border-color: rgba(194,48,88,0.1);
+  animation: spin-ccw 30s linear infinite;
+}
+
+@keyframes spin-cw  { from { transform: rotate(0deg);   } to { transform: rotate(360deg);  } }
+@keyframes spin-ccw { from { transform: rotate(0deg);   } to { transform: rotate(-360deg); } }
+
+/* Glow pulsante en la copa */
+.fil-copa-wrap svg {
+  width: clamp(160px, 25vw, 320px);
+  filter: drop-shadow(0 30px 60px rgba(126,29,49,0.5));
+  animation: copa-glow 3.5s ease-in-out infinite alternate;
+}
+@keyframes copa-glow {
+  from { filter: drop-shadow(0 20px 40px rgba(194,48,88,0.3)); }
+  to   { filter: drop-shadow(0 30px 80px rgba(194,48,88,0.7)); }
+}
+/* ─── VINOS ─── */
+/* ─── VINOS ─── */
+#vinos {
+  padding: 8rem 0;
+  background: #0A0406;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Radial glow de fondo */
+#vinos::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(126,29,49,0.18) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Copa SVG de fondo centrada */
+.vinos-bg-deco {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: deco-pulse 6s ease-in-out infinite alternate;
+}
+@keyframes deco-pulse {
+  from { opacity: 0.04; transform: translate(-50%, -50%) scale(1);   }
+  to   { opacity: 0.09; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+.vinos-header { text-align: center; margin-bottom: 4rem; padding: 0 4rem; }
+
+/* Línea decorativa bajo el título */
+.vinos-header-line {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1rem; margin-top: 1.6rem; opacity: 0.6;
+}
+.vinos-header-line span {
+  flex: 0 1 80px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--rojo-vivo));
+}
+.vinos-header-line span:last-child {
+  background: linear-gradient(to left, transparent, var(--rojo-vivo));
+}
+
+.vinos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+
+/* ── TARJETA BASE ── */
+.vino-card {
+  padding: 4rem 2.5rem;
+  background: linear-gradient(150deg,
+    rgba(245,237,232,0.04) 0%,
+    rgba(74,15,28,0.06)   100%);
+  border: 1px solid rgba(245,237,232,0.07);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  cursor: default;
+  transition:
+    background  0.5s,
+    border-color 0.5s,
+    box-shadow  0.5s,
+    transform   0.12s linear;
+}
+
+/* Shimmer sweep on hover */
+.vino-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(194,48,88,0.07) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0s;
+  pointer-events: none;
+}
+.vino-card:hover::before {
+  animation: vino-shimmer 0.65s ease forwards;
+}
+@keyframes vino-shimmer {
+  to { transform: translateX(220%); }
+}
+
+.vino-card:hover {
+  background: linear-gradient(150deg,
+    rgba(var(--acento-rgb, 126,29,49), 0.12) 0%,
+    rgba(74,15,28, 0.10) 100%);
+  border-color: rgba(194,48,88,0.25);
+  box-shadow: 0 0 40px var(--acento-glow, rgba(126,29,49,0.3)),
+              inset 0 0 30px rgba(194,48,88,0.03);
+}
+
+/* Esquina decorativa superior izquierda */
+.vino-corner-top {
+  position: absolute; top: 0; left: 0;
+  width: 40px; height: 40px;
+  border-top: 1px solid var(--acento, #7E1D31);
+  border-left: 1px solid var(--acento, #7E1D31);
+  opacity: 0;
+  transition: opacity 0.4s, width 0.4s, height 0.4s;
+}
+.vino-card:hover .vino-corner-top {
+  opacity: 1;
+  width: 55px; height: 55px;
+}
+
+/* Acento de fondo: número gigante watermark */
+.vino-bg-num {
+  position: absolute;
+  right: -0.05em; bottom: -0.2em;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 9rem;
+  color: var(--acento, #7E1D31);
+  opacity: 0.08;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.5s;
+}
+.vino-card:hover .vino-bg-num { opacity: 0.15; }
+
+/* Línea inferior animada */
+.vino-bottom-accent {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--acento, #7E1D31), var(--rojo-vivo));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.vino-card:hover .vino-bottom-accent { transform: scaleX(1); }
+
+
+.vino-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  color: var(--rojo-oscuro);
+  opacity: 0.8;
+  margin-bottom: 1.8rem;
+  transition: color 0.3s;
+}
+.vino-nombre {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  color: var(--blanco);
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.7rem;
+}
+.vino-varietal {
+  font-size: 0.78rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--rojo-claro);
+  margin-bottom: 1.8rem;
+  text-shadow: 0 0 8px rgba(194,48,88,0.3);
+}
+.vino-desc { font-size: 1.1rem; line-height: 1.85; color: rgba(255,255,255,0.78); }
+.vino-copa-bg {
+  position: absolute;
+  bottom: -10%; right: -5%;
+  width: 45%;
+  opacity: 0.03;
+  transition: opacity 0.5s, transform 0.5s;
+  pointer-events: none;
+}
+.vino-card:hover .vino-copa-bg { opacity: 0.1; transform: translateY(-5%); fill: var(--rojo-claro); }
+
+/* ─── PROCESO ─── */
+#proceso {
+  padding: 7rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Watermark decorativo de fondo */
+#proceso::after {
+  content: 'PROCESO';
+  position: absolute;
+  bottom: 2rem; right: -1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 9rem;
+  color: rgba(194,48,88,0.04);
+  letter-spacing: 0.5em;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.proceso-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3rem;
+  position: relative;
+  margin-top: 2.5rem;
+}
+
+/* Línea de fondo (gris base) */
+.proceso-steps::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem; left: 0; right: 0; height: 1px;
+  background: rgba(126,29,49,0.2);
+}
+
+/* Línea de progreso animada – se llena de izq. a der. via JS */
+#proc-line-fill {
+  position: absolute;
+  top: 0.5rem; left: 0;
+  height: 1px;
+  width: 0%;
+  background: linear-gradient(to right, var(--rojo-oscuro), var(--rojo-vivo));
+  box-shadow: 0 0 8px rgba(194,48,88,0.7);
+  transition: width 2s cubic-bezier(0.16,1,0.3,1);
+  z-index: 1;
+}
+#proc-line-fill.filled {
+  width: 100%;
+}
+
+/* ── PASO BASE ── */
+.paso {
+  padding-top: 3rem;
+  opacity: 0;
+  position: relative;
+  cursor: default;
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+.paso:hover { transform: translateY(-6px); }
+
+/* Hover: número fondo gigante */
+.paso::before {
+  content: attr(data-num);
+  position: absolute;
+  bottom: -1rem; left: -0.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 7rem;
+  color: rgba(194,48,88,0);
+  line-height: 1;
+  pointer-events: none;
+  transition: color 0.4s;
+}
+.paso:hover::before { color: rgba(194,48,88,0.07); }
+
+/* ── DOT PRINCIPAL ── */
+.paso-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1px solid var(--rojo-claro);
+  background: var(--gris-dark);
+  position: relative;
+  margin-bottom: 1.2rem;
+  transition: transform 0.3s, background 0.4s, box-shadow 0.4s;
+  z-index: 2;
+}
+/* Ripple ring automático en cada dot (activado por clase .pulsing) */
+.paso-dot::before,
+.paso-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--rojo-vivo);
+  opacity: 0;
+  transform: scale(0.6);
+}
+.paso-dot.pulsing::before {
+  animation: dot-ring 2.2s ease-out infinite;
+}
+.paso-dot.pulsing::after {
+  animation: dot-ring 2.2s ease-out 0.8s infinite;
+}
+
+@keyframes dot-ring {
+  0%  { opacity: 0.7; transform: scale(0.6);  }
+  100% { opacity: 0;  transform: scale(2.8);  }
+}
+
+/* Dot activado (clase .active puesta por JS) */
+.paso-dot.active {
+  background: var(--rojo-vivo);
+  box-shadow: 0 0 0 3px rgba(194,48,88,0.25), 0 0 20px rgba(194,48,88,0.5);
+}
+
+/* Hover del paso sobre el dot */
+.paso:hover .paso-dot {
+  transform: scale(1.4);
+  background: var(--rojo-vivo);
+  box-shadow: 0 0 0 4px rgba(194,48,88,0.2), 0 0 25px rgba(194,48,88,0.6);
+}
+
+.paso-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.2em;
+  color: var(--rojo-oscuro);
+  margin-bottom: 0.5rem;
+  transition: color 0.3s;
+}
+.paso:hover .paso-num { color: var(--rojo-vivo); }
+
+.paso-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--blanco);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.7rem;
+  transition: letter-spacing 0.4s;
+}
+.paso:hover .paso-titulo { letter-spacing: 0.1em; }
+
+/* Línea inferior en hover del paso */
+.paso-titulo::after {
+  content: '';
+  display: block;
+  height: 1px;
+  width: 0;
+  background: var(--rojo-vivo);
+  margin-top: 0.5rem;
+  transition: width 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.paso:hover .paso-titulo::after { width: 100%; }
+
+.paso-desc { font-size: 1.1rem; line-height: 1.85; color: rgba(255,255,255,0.8); }
+
+
+
+/* ─── CITA ─── */
+#cita {
+  padding: 10rem 4rem; text-align: center; position: relative; overflow: hidden;
+}
+#cita::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(74,15,28,0.4) 0%, transparent 70%);
+}
+.cita-comillas {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  color: var(--rojo-claro);
+  line-height: 0.4;
+  display: block;
+  margin-bottom: 2rem;
+  opacity: 0;
+  position: relative;
+}
+.cita-texto {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300; font-style: italic;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--blanco);
+  max-width: 25ch; margin: 0 auto 2rem;
+  line-height: 1.3; position: relative; opacity: 0;
+}
+.cita-autor {
+  font-size: 0.88rem; letter-spacing: 0.5em; text-transform: uppercase;
+  color: var(--rojo-vivo); opacity: 0; position: relative;
+}
+
+/* ─── CONTACTO ─── */
+.contacto-bg { background: #0A0406; padding: 1px 0; border-top: 1px solid rgba(245,237,232,0.05); border-bottom: 1px solid rgba(245,237,232,0.05); }
+#contacto {
+  padding: 5rem 4rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+  max-width: 1200px; margin: 0 auto; align-items: start;
+}
+.cta-label {
+  font-size: 0.88rem; letter-spacing: 0.58em; text-transform: uppercase;
+  color: var(--rojo-claro); display: block; margin-bottom: 1.4rem; opacity: 0;
+}
+.cta-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  color: var(--blanco); line-height: 1.1; margin-bottom: 1.8rem; letter-spacing: 0.05em; opacity: 0;
+}
+.cta-sub {
+  font-size: 1.15rem; line-height: 1.95; color: rgba(255,255,255,0.8);
+  opacity: 0; max-width: 38ch; margin-bottom: 2.5rem;
+}
+.btns { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; }
+.btn-ghost {
+  background: transparent; border: 1px solid var(--blanco);
+  color: var(--blanco); font-family: 'Cormorant Garamond', serif;
+  font-size: 0.88rem; letter-spacing: 0.5em; text-transform: uppercase;
+  padding: 1.2rem 3rem; text-decoration: none; cursor: pointer;
+  transition: background 0.4s, color 0.4s, border-color 0.4s;
+}
+.btn-ghost:hover { background: var(--blanco); color: var(--gris-dark); }
+.btn-solid {
+  background: var(--rojo); border: 1px solid var(--rojo);
+  color: var(--blanco); font-family: 'Cormorant Garamond', serif;
+  font-size: 0.88rem; letter-spacing: 0.5em; text-transform: uppercase;
+  padding: 1.2rem 3rem; text-decoration: none; cursor: pointer;
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.btn-solid:hover { background: var(--rojo-oscuro); border-color: var(--rojo-oscuro); box-shadow: 0 5px 20px rgba(194,48,88,0.4); }
+
+.form-wrap { opacity: 0; transform: translateY(30px); }
+.form-field { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.form-field label {
+  font-size: 0.85rem; letter-spacing: 0.4em; text-transform: uppercase;
+  color: rgba(245,237,232,0.6);
+}
+.form-field input, .form-field textarea {
+  background: transparent; border: none;
+  border-bottom: 1px solid rgba(245,237,232,0.15);
+  color: var(--blanco); font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; padding: 0.7rem 0; outline: none;
+  transition: border-color 0.3s; resize: none;
+}
+.form-field input:focus, .form-field textarea:focus { border-color: var(--rojo-claro); }
+.form-field input::placeholder, .form-field textarea::placeholder { color: rgba(245,237,232,0.2); }
+
+/* ─── FOOTER ─── */
+footer.landing-footer {
+  padding: 3.5rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--gris-dark);
+  border-top: 1px solid rgba(245,237,232,0.1);
+  position: relative;
+  opacity: 1 !important;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 1 !important;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  color: var(--blanco);
+  opacity: 0.7;
+}
+.footer-copy {
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: rgba(245,237,232,0.5);
+  text-transform: uppercase;
+  opacity: 1 !important;
+}
+
+/* ── Social icons row ── */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+.footer-social-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: rgba(245,237,232,0.85);
+  transition: color 0.3s, transform 0.3s;
+  opacity: 1 !important;
+}
+.footer-social-icon span {
+  font-size: 0.82rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-family: 'Cormorant Garamond', serif;
+}
+.footer-social-icon svg {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s, filter 0.3s;
+}
+.footer-social-icon:hover {
+  color: var(--rojo-vivo);
+  transform: translateY(-4px);
+}
+.footer-social-icon:hover svg {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 12px rgba(194,48,88,0.7));
+}
+
+/* ─── RESPONSIVE DESIGN ─── */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 205;
+}
+.nav-toggle span {
+    width: 100%;
+    height: 2px;
+    background: var(--blanco);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+@media (max-width: 1100px) {
+    #hero { padding: 0 5%; }
+    #filosofia { gap: 4rem; }
+}
+
+@media (max-width: 900px) {
+    /* Tablet & Small Desktop */
+    html, body { font-size: 17px; }
+    #nav-landing { padding: 1.4rem 2rem; }
+    #nav-landing ul { gap: 1.5rem; }
+    
+    #hero { flex-direction: column; justify-content: center; text-align: center; gap: 3rem; padding-top: 6rem; }
+    .hero-content { align-items: center; max-width: 80%; }
+    .hero-animation-scene { width: clamp(250px, 45vw, 400px); order: 2; margin-top: 2rem; }
+    .hero-linea { display: none; }
+
+    #filosofia { grid-template-columns: 1fr; gap: 4rem; padding: 6rem 3rem; text-align: center; }
+    .seccion-parrafo { margin: 0 auto; }
+    .fil-visual { display: none; } 
+    .fil-num { left: 0; right: 0; text-align: center; top: -2rem; }
+    
+    .vinos-grid { grid-template-columns: 1fr; padding: 0 3rem; gap: 2rem; }
+    
+    .proceso-steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    
+    #contacto { grid-template-columns: 1fr; padding: 6rem 3rem; gap: 3rem; text-align: center; }
+    .cta-sub { margin-left: auto; margin-right: auto; }
+    .btns { justify-content: center; }
+
+    footer.landing-footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+}
+
+@media (max-width: 768px) {
+    /* Mobile */
+    html, body { font-size: 15px; }
+
+    /* Mobile Nav */
+    .nav-toggle { display: flex; }
+    .nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5.5px, 5.5px); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5.5px, -5.5px); }
+
+    ul#nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 100%;
+        max-width: 320px;
+        background: rgba(10, 4, 6, 0.98);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        transition: right 0.4s cubic-bezier(0.16,1,0.3,1);
+        z-index: 200;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    }
+    ul#nav-links.active {
+        right: 0;
+    }
+
+    #hero { padding-top: 8rem; }
+    .hero-content { max-width: 100%; }
+    .hero-logo-wrap { width: clamp(220px, 70vw, 300px); }
+
+    .sep { padding: 3rem 1.5rem; }
+
+    #filosofia { padding: 5rem 1.5rem; }
+
+    .vinos-header { padding: 0 1.5rem; margin-bottom: 3rem; }
+    .vinos-grid { padding: 0 1.5rem; }
+    .vino-card { padding: 3rem 1.5rem; }
+
+    #proceso { padding: 5rem 1.5rem; text-align: center; }
+    #proc-tit { margin: 0 auto; }
+    .proceso-steps { grid-template-columns: 1fr; gap: 3rem; margin-top: 4rem;}
+    
+    /* Ocultar barra de progreso en móvil ya que corta el texto */
+    .proceso-steps::before, #proc-line-fill {
+        display: none;
+    }
+    .paso { padding-top: 0; }
+    .paso-dot { margin: 0 auto 1.2rem auto; }
+    
+    #cita { padding: 6rem 1.5rem; }
+    
+    #contacto { padding: 5rem 1.5rem; }
+    .btns { flex-direction: column; width: 100%; gap: 1rem; }
+    .btns a { width: 100%; text-align: center; box-sizing: border-box;}
+
+    footer.landing-footer { padding: 3rem 1.5rem; }
+}
+
+@media (max-width: 480px) {
+    html, body { font-size: 14px; }
+    #hero { padding-top: 6rem; padding-left: 1rem; padding-right: 1rem; }
+    .hero-animation-scene { width: clamp(200px, 80vw, 280px); }
+    .fil-num { font-size: 6rem; }
+    .vino-nombre { font-size: 2rem; }
+}
